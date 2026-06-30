@@ -1,53 +1,63 @@
 from tkinter import Tk
 from tkinter import *
+from data import paragraphs
+import random
 
 
 class Typingspeedapp:
     def __init__(self, root):
         self.root = root
         self.root.title("Typing Speed Test")
-        self.root.minsize(500,300)
+        self.root.minsize(500, 300)
         self.root.config(bg="#F5CBCB")
-        self.root.config(padx=20,pady=20)
-        
+        self.root.config(padx=20, pady=20)
+
         # widgets
-        self.title = Label(self.root,text="Type-Speed",bg="#F5CBCB")
-        self.title.grid(row=0,column=1,padx=20,pady=20)
-        
-        self.timer_label = Label(self.root,text="Timer:- 01:00",bg="#F5CBCB")
-        self.timer_label.grid(row=1,column=0,padx=20,pady=20)
-        
-        self.wpm_label = Label(self.root,text="WPM:- 0",bg="#F5CBCB")
-        self.wpm_label.grid(row=1,column=2,padx=20,pady=20)
-        
-        self.container_paragraph = Frame(self.root,width=300,height=200)
-        self.container_paragraph.grid(row=2,column=1)
-        
+        self.title = Label(self.root, text="Type-Speed", bg="#F5CBCB")
+        self.title.grid(row=0, column=1, padx=20, pady=20)
+
+        self.timer_label = Label(self.root, text="Timer:- 01:00", bg="#F5CBCB")
+        self.timer_label.grid(row=1, column=0, padx=20, pady=20)
+
+        self.wpm_label = Label(self.root, text="WPM:- 0", bg="#F5CBCB")
+        self.wpm_label.grid(row=1, column=2, padx=20, pady=20)
+
+        self.container_paragraph = Frame(self.root, width=300, height=200)
+        self.container_paragraph.grid(row=2, column=1)
+
         self.container_paragraph.pack_propagate(False)
         self.container_paragraph.grid_propagate(False)
-        
-        self.paragraph_to_type = Label(self.container_paragraph,text="Click start to Begin")
-        self.paragraph_to_type.config(fg="blue",wraplength=300,justify="center")
-        self.paragraph_to_type.pack(expand=True,fill="both")
-        
-        self.user_input_label = Label(self.root,text="Type Here",bg="#F5CBCB")
-        self.user_input_label.grid(row=3,column=1,padx=20,pady=20)
-        
-        self.user_input = Text(width=38,height=2)
-        self.user_input.grid(row=4,column=1)
-        
-        self.accuracy_label = Label(self.root,text="Accuracy:- 0 %",bg="#F5CBCB")
-        self.accuracy_label.grid(row=5,column=1,padx=20,pady=20)
-        
-        self.start_button = Button(self.root,text="Start",width=12)
-        self.start_button.grid(row=6,column=0,padx=20,pady=20)
-        
-        self.restart_button = Button(self.root,text="Restart",width=12)
-        self.restart_button.grid(row=6,column=2,padx=20,pady=20)
-        
-        
-        
-        
+
+        self.paragraph_to_type = Label(
+            self.container_paragraph, text="Click start to Begin"
+        )
+        self.paragraph_to_type.config(fg="black", wraplength=300, justify="center")
+        self.paragraph_to_type.pack(expand=True, fill="both")
+
+        self.user_input_label = Label(self.root, text="Type Here", bg="#F5CBCB")
+        self.user_input_label.grid(row=3, column=1, padx=20, pady=20)
+
+        self.user_input = Text(width=38, height=2)
+        self.user_input.grid(row=4, column=1)
+
+        self.accuracy_label = Label(self.root, text="Accuracy:- 0 %", bg="#F5CBCB")
+        self.accuracy_label.grid(row=5, column=1, padx=20, pady=20)
+
+        self.start_button = Button(
+            self.root, text="Start", width=12, command=self.random_paragraph
+        )
+        self.start_button.grid(row=6, column=0, padx=20, pady=20)
+
+        self.restart_button = Button(self.root, text="Restart", width=12)
+        self.restart_button.grid(row=6, column=2, padx=20, pady=20)
+
+    def random_paragraph(self):
+        random_para = random.choice(paragraphs)
+        self.paragraph_to_type.config(text=random_para)
+        self.user_input.delete(1.0, END)
+        self.user_input.focus_set()
+
+
 if __name__ == "__main__":
     root = Tk()
     obj = Typingspeedapp(root)
