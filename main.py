@@ -11,6 +11,8 @@ class Typingspeedapp:
         self.root.minsize(500, 300)
         self.root.config(bg="#F5CBCB")
         self.root.config(padx=20, pady=20)
+        self.timer_running = False
+        self.time_left = 12
 
         # widgets
         self.title = Label(self.root, text="Type-Speed", bg="#F5CBCB")
@@ -38,6 +40,8 @@ class Typingspeedapp:
         self.user_input_label.grid(row=3, column=1, padx=20, pady=20)
 
         self.user_input = Text(width=38, height=2)
+        self.user_input.bind(sequence='<KeyPress>',func=self.start_timer)
+        self.user_input.config(state='disable')
         self.user_input.grid(row=4, column=1)
 
         self.accuracy_label = Label(self.root, text="Accuracy:- 0 %", bg="#F5CBCB")
@@ -54,9 +58,33 @@ class Typingspeedapp:
     def random_paragraph(self):
         random_para = random.choice(paragraphs)
         self.paragraph_to_type.config(text=random_para)
+        self.user_input.config(state='normal')
         self.user_input.delete(1.0, END)
         self.user_input.focus_set()
+        
+    def start_timer(self,event):
+        if not self.timer_running: 
+            self.timer_running = True
+            self.update_timer()
+        else:
+            return
+    
+    def update_timer(self):
+       
+        self.timer_label.config(text=f"Timer:- 00:{self.time_left:02}")
+        
+        if self.time_left == 0:
+            self.user_input.config(state="disabled")
+            self.timer_running = False
+            return
 
+        
+        
+        self.time_left -= 1
+        self.root.after(1000, self.update_timer)   
+           
+        
+            
 
 if __name__ == "__main__":
     root = Tk()
