@@ -9,8 +9,7 @@ class Typingspeedapp:
         self.root = root
         self.root.title("Typing Speed Test")
         self.root.minsize(500, 300)
-        self.root.config(bg="#F5CBCB")
-        self.root.config(padx=20, pady=20)
+        self.root.config(padx=20, pady=20,bg="#F5CBCB")
         self.timer_running = False
         self.time_left = 60
 
