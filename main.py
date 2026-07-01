@@ -12,7 +12,7 @@ class Typingspeedapp:
         self.root.config(bg="#F5CBCB")
         self.root.config(padx=20, pady=20)
         self.timer_running = False
-        self.time_left = 5
+        self.time_left = 60
 
         # widgets
         self.title = Label(self.root, text="Type-Speed", bg="#F5CBCB")
@@ -52,7 +52,9 @@ class Typingspeedapp:
         )
         self.start_button.grid(row=6, column=0, padx=20, pady=20)
 
-        self.restart_button = Button(self.root, text="Restart", width=12)
+        self.restart_button = Button(
+            self.root, text="Restart", width=12, command=self.restart
+        )
         self.restart_button.grid(row=6, column=2, padx=20, pady=20)
 
     def random_paragraph(self):
@@ -64,7 +66,7 @@ class Typingspeedapp:
 
     def start_timer(self, event):
         if not self.timer_running:
-            self.start_button.config(state='disable')
+            self.start_button.config(state="disable")
             self.timer_running = True
             self.update_timer()
         else:
@@ -82,30 +84,50 @@ class Typingspeedapp:
 
         self.time_left -= 1
         self.root.after(1000, self.update_timer)
-        
+
     def compare_character(self):
         self.user_input.config(state="disabled")
         user_input = self.user_input.get("1.0", "end-1c")
         expected = self.current_para
         typed = user_input
         self.correct_character = 0
-        for expected_char , typed_char in zip(expected,typed):
-            if expected_char == typed_char :
+        for expected_char, typed_char in zip(expected, typed):
+            if expected_char == typed_char:
                 self.correct_character += 1
         self.calculate_accuracy()
         self.calculate_wpm()
-        
+
     def calculate_accuracy(self):
-        if len(self.current_para) == 0 :
+        if len(self.current_para) == 0:
             accuracy = 0
         else:
-            accuracy = round((self.correct_character / len(self.current_para)) * 100,2)
-            self.accuracy_label.config(text=f"Accuracy:- {accuracy} %"~)
-     
-     
-    def calculate_wpm(self): 
-        wpm = round(self.correct_character / 5 ,2) 
+            accuracy = round((self.correct_character / len(self.current_para)) * 100, 2)
+            self.accuracy_label.config(text=f"Accuracy:- {accuracy} %")
+
+    def calculate_wpm(self):
+        wpm = round(self.correct_character / 5, 2)
         self.wpm_label.config(text=f"WPM:- {wpm}")
+
+    def restart(self):
+
+        self.time_left = 60
+        self.timer_running = False
+        self.correct_character = 0
+
+        self.timer_label.config(text="Timer:- 01:00")
+        self.wpm_label.config(text="WPM:- 0")
+        self.accuracy_label.config(text="Accuracy:- 0 %")
+
+        self.paragraph_to_type.config(text="Click Start to Begin")
+
+        self.start_button.config(state="normal")
+
+        self.user_input.config(state="normal")
+        self.user_input.delete(1.0, END)
+        self.user_input.config(state="disabled")
+
+        self.user_input.bind("<KeyPress>", self.start_timer)
+
 
 
 if __name__ == "__main__":
