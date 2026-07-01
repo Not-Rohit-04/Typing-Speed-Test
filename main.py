@@ -64,6 +64,7 @@ class Typingspeedapp:
 
     def start_timer(self, event):
         if not self.timer_running:
+            self.start_button.config(state='disable')
             self.timer_running = True
             self.update_timer()
         else:
@@ -74,17 +75,24 @@ class Typingspeedapp:
         self.timer_label.config(text=f"Timer:- 00:{self.time_left:02}")
 
         if self.time_left == 0:
-            self.user_input.config(state="disabled")
             self.timer_running = False
-            user_input = self.user_input.get("1.0", "end-1c")
-            paragraphs_words = self.current_para.split()
-            user_words = user_input.split()
-            print(paragraphs_words)
-            print(user_words)
+            self.user_input.unbind(sequence="<KeyPress>")
+            self.compare_character()
             return
 
         self.time_left -= 1
         self.root.after(1000, self.update_timer)
+        
+    def compare_character(self):
+        self.user_input.config(state="disabled")
+        user_input = self.user_input.get("1.0", "end-1c")
+        expected = self.current_para
+        typed = user_input
+        self.correct_character = 0
+        for expected_char , typed_char in zip(expected,typed):
+            if expected_char == typed_char :
+                self.correct_character += 1
+        
 
 
 if __name__ == "__main__":
