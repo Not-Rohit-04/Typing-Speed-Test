@@ -92,6 +92,15 @@ class Typingspeedapp:
         for expected_char , typed_char in zip(expected,typed):
             if expected_char == typed_char :
                 self.correct_character += 1
+        self.calculate_accuracy()
+        self.calculate_wpm()
+        
+    def calculate_accuracy(self):
+        if len(self.current_para) == 0 :
+            accuracy = 0
+        else:
+            accuracy = round((self.correct_character / len(self.current_para)) * 100,2)
+            self.accuracy_label.config(text=f"Accuracy:- {accuracy} %")
         
 
 
