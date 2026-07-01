@@ -100,8 +100,12 @@ class Typingspeedapp:
             accuracy = 0
         else:
             accuracy = round((self.correct_character / len(self.current_para)) * 100,2)
-            self.accuracy_label.config(text=f"Accuracy:- {accuracy} %")
-        
+            self.accuracy_label.config(text=f"Accuracy:- {accuracy} %"~)
+     
+     
+    def calculate_wpm(self): 
+        wpm = round(self.correct_character / 5 ,2) 
+        self.wpm_label.config(text=f"WPM:- {wpm}")
 
 
 if __name__ == "__main__":
